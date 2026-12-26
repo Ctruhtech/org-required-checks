@@ -1,0 +1,19 @@
+name: Required status check
+
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  required-status-check:
+    name: required-status-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm pull request checkout
+        run: |
+          echo "Required status check for ${GITHUB_REPOSITORY}"
+          git rev-parse HEAD
